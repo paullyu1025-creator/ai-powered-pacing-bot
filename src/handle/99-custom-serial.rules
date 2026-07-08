@@ -1,0 +1,14 @@
+# 自定义串口设备规则
+# 为USB串口创建固定的符号链接，基于USB物理端口位置
+# 重要：只要设备插在相同的USB物理端口，名称就不会改变
+#
+# 工作原理：
+# - ENV{ID_PATH} 匹配USB物理端口路径（如 *-usb-0:1.2:1.0）
+# - 即使两个设备VID:PID相同，只要插在不同的USB口，就能正确识别
+# - 插拔顺序不影响，只要物理端口位置不变
+#
+# 速度控制串口 - USB物理端口 0:1.2 -> /dev/ttyUSB_SPEED
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ENV{ID_PATH}=="*-usb-0:1.2:1.0", SYMLINK+="ttyUSB_SPEED", MODE="0666", GROUP="dialout"
+
+# 角度控制串口 - USB物理端口 0:1.1 -> /dev/ttyUSB_ANGLE
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ENV{ID_PATH}=="*-usb-0:1.1:1.0", SYMLINK+="ttyUSB_ANGLE", MODE="0666", GROUP="dialout"

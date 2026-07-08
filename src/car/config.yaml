@@ -1,0 +1,30 @@
+# 视频循迹小车配置文件
+# 模型: YOLO11n-seg (Ultralytics YOLO11 nano 实例分割)
+# Classes: 0=objects, 1=trackline
+video_source: 1  # USB摄像头1
+model_path: "v4n-best_rknn_model/v4n-best-rk3588.rknn"
+thread_count: 9  # 每个NPU核心3个线程，充分利用NPU
+start_frame: 900
+
+# 图像和检测参数
+img_size: 640
+obj_thresh: 0.35  # 提高阈值减少低置信度检测
+nms_thresh: 0.50  # 稍微提高NMS阈值
+
+# 串口设置
+serial_port: "/dev/ttyUSB0"
+serial_baudrate: 9600
+
+# PID控制参数
+pid_kp: 0.12
+pid_ki: 0.008
+pid_kd: 0.04
+
+# 舵机设置
+servo_min: 60
+servo_max: 120
+servo_center: 90
+
+# 显示设置
+show_fps_interval: 60  # FPS统计间隔（帧数）
+# display_interval已移除，程序现在逐帧流畅显示

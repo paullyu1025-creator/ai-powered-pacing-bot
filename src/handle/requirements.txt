@@ -1,0 +1,7 @@
+pyserial>=3.5
+pygame>=2.0.0
+
+# 注意：Linux系统还需要安装tkinter（用于GUI界面）
+# Ubuntu/Debian: sudo apt-get install python3-tk
+# Fedora: sudo dnf install python3-tkinter
+# Arch: sudo pacman -S tk
